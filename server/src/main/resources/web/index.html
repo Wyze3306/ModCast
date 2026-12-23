@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1e1e1f">
+<title>ModCast</title><link rel="stylesheet" href="game.css"></head>
+<body>
+<canvas id="screen" width="1280" height="720" tabindex="0"></canvas>
+
+<div id="touch" hidden>
+  <div id="walk-zone"></div><div id="look-zone"></div>
+  <div id="stick"><i></i></div>
+  <div class="top-bar">
+    <button data-act="escape">Pause</button><button data-act="keys">Mod keys</button><button data-act="keyboard">Keyboard</button><button data-act="sound">Sound</button>
+  </div>
+  <div class="game-only right">
+    <button class="round" data-hold="attack">Attack</button><button class="round" data-hold="use">Use</button>
+    <button class="round large" data-hold="jump">Jump</button>
+  </div>
+  <div class="game-only bottom-left"><button data-toggle="sprint">Sprint</button><button data-toggle="sneak">Sneak</button></div>
+  <div class="game-only bottom-right"><button data-tap="drop">Drop</button><button data-tap="swap">Swap hands</button><button data-tap="inventory">Inventory</button></div>
+  <div class="menu-only bottom-left"><button data-act="shift">Shift</button><button data-act="rightclick">Right click</button></div>
+  <div class="menu-only bottom-right"><button data-wheel="1">Scroll ▲</button><button data-wheel="-1">Scroll ▼</button><button data-act="escape">Close</button></div>
+</div>
+<input id="typing" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Text to type in the game">
+
+<div id="message" hidden></div>
+
+<section id="keys" class="panel" hidden>
+  <header><h2>Keys</h2><input id="search" type="search" placeholder="Search for a key or a mod"><button id="close-keys">Close</button></header>
+  <div id="list"></div>
+</section>
+
+<form id="welcome" class="panel">
+  <h1>ModCast</h1>
+  <p>Play your Minecraft Java and all its mods, right here.</p>
+  <label id="code-block" hidden>Code shown on the PC<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+  <p id="error" role="alert"></p>
+  <button class="primary">Play</button>
+  <p id="hint" class="small"></p>
+</form>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+:root{--background:#313233;--border:#1e1e1f;--light:#d0d1d4;--shadow:#58585a;--green:#3c8527;--green-shadow:#1d4d13;--text:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--text);font:16px/1.4 "Noto Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#screen{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;outline:none;cursor:none}
+button{font:inherit;color:#000;background:var(--light);border:2px solid var(--border);box-shadow:inset 0 -4px 0 var(--shadow),inset 0 2px 0 #fff8,inset 2px 0 0 #fff4,inset -2px 0 0 #fff4;padding:8px 14px 12px;border-radius:0;cursor:pointer}
+button:active,button.active{background:#b1b2b5;box-shadow:inset 0 3px 0 var(--shadow);padding:11px 14px 9px}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.primary,button.active{color:#fff;background:var(--green);box-shadow:inset 0 -4px 0 var(--green-shadow),inset 0 2px 0 #fff4}
+button.primary{font-size:20px;width:100%}
+.panel{position:fixed;background:var(--background);border:2px solid var(--border);box-shadow:inset 0 2px 0 #fff2;user-select:text}
+#welcome{inset:0;margin:auto;width:min(420px,92vw);height:fit-content;max-height:96vh;overflow:auto;padding:24px;display:grid;gap:12px;z-index:9}
+#welcome h1{margin:0;font-size:34px;line-height:1.1}#welcome p{margin:0}
+#code-block{display:grid;gap:6px}#code-block[hidden],[hidden]{display:none!important}
+#code{font-size:32px;letter-spacing:.3em;text-align:center}
+input{font:inherit;color:#fff;background:var(--border);border:2px solid #8c8d90;padding:8px 10px;border-radius:0;min-width:0}
+#error{color:#ff9c9c}#error:empty,#hint:empty{display:none}.small{font-size:14px;color:#d0d1d4}
+#message{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#000c;padding:14px 20px;max-width:90vw;text-align:center;z-index:5}
+#typing{position:fixed;left:50%;top:max(56px,env(safe-area-inset-top));transform:translateX(-50%);width:min(520px,80vw);z-index:6;display:none}#typing.open{display:block}
+body:not(.game):not(.menu) #touch{display:none}
+#touch{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#touch button{position:relative;opacity:.72;font-size:14px;touch-action:none;padding:8px 10px 11px}
+#walk-zone,#look-zone{position:absolute;inset:0}#walk-zone{right:62%}#look-zone{left:38%}
+.menu #walk-zone{right:0}.menu #look-zone,.menu .game-only,.game .menu-only,.menu #stick{display:none!important}
+#stick{position:absolute;left:28px;bottom:84px;width:128px;height:128px;border-radius:50%;background:#fff3;border:2px solid #fff6;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#fffa}
+.top-bar{position:absolute;top:6px;left:10px;display:flex;gap:6px;white-space:nowrap}
+#touch .top-bar button{opacity:.6}
+.menu .top-bar{flex-direction:column;align-items:flex-start}.menu .top-bar [data-act=escape]{display:none}
+.right{position:absolute;right:16px;bottom:76px;width:190px;height:180px}
+#touch .round{position:absolute;border-radius:50%;width:78px;height:78px;padding:0;font-size:13px}
+.right .round:nth-child(1){right:92px;bottom:92px}.right .round:nth-child(2){right:0;bottom:98px}#touch .round.large{right:34px;bottom:0;width:88px;height:88px}
+.bottom-left,.bottom-right{position:absolute;bottom:8px;display:flex;gap:6px}.bottom-left{left:10px}.bottom-right{right:10px}
+#keys{inset:4vh 4vw;display:flex;flex-direction:column;z-index:8}
+#keys header{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:2px solid var(--border)}#keys h2{margin:0;font-size:20px}#search{flex:1}
+#list{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;touch-action:pan-y;align-content:start}
+#list h3{grid-column:1/-1;margin:8px 0 0;font-size:16px}#list button{text-align:left}
+@media (max-height:420px){#stick{bottom:56px;width:112px;height:112px}.right{bottom:56px}}
+@media (orientation:portrait){#screen{object-position:top}.right{bottom:130px}#stick{bottom:150px}.top-bar{top:auto;bottom:60px}}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModCast</title><link rel="stylesheet" href="pc.css"></head>
+<body>
+<header><h1>ModCast</h1><p id="status" role="status">Starting…</p><button data-action="quit">Quit ModCast</button></header>
+<main>
+  <section id="no-image" class="alert" hidden>
+    <h2>Restart Minecraft</h2>
+    <p>Minecraft was already open when ModCast started, and this version only shares its picture from the start. Leave ModCast open, close Minecraft, then open it again.</p>
+  </section>
+  <section id="firewall" class="alert" hidden>
+    <h2>Allow your other devices</h2>
+    <p>The Windows firewall may keep your phone or console out. This button allows ModCast, only for devices on your own network. Windows will ask you to confirm.</p>
+    <button class="primary" data-action="firewall">Allow my devices</button>
+  </section>
+  <div>
+  <section id="start">
+    <h2>Open your Minecraft Java</h2>
+    <p>Start it as usual, with CurseForge, Modrinth, Prism or the official launcher. ModCast finds it by itself, with all your mods.</p>
+  </section>
+  <section>
+    <h2>In Minecraft Bedrock</h2>
+    <p>PC, phone, tablet: go to Play, then Servers, then Add Server.</p>
+    <dl><dt>Address</dt><dd id="address"></dd><dt>Port</dt><dd id="port"></dd></dl>
+  </section>
+  <section class="qr">
+    <div><h2>In a browser</h2>
+    <p>Point your phone's camera at this square, or type the address. This is the smoothest way to play.</p>
+    <p id="link"></p></div>
+    <canvas id="qr" width="10" height="10" role="img" aria-label="Code to scan to open ModCast on a phone"></canvas>
+  </section>
+  <section class="consoles">
+    <h2>On Xbox, PlayStation and Nintendo Switch</h2>
+    <p>Look under Play first: ModCast appears there as a game on your local network, with nothing to set up. Close Minecraft Bedrock on this PC first, or it stays hidden.</p>
+    <p>If it does not appear, use the free <a href="https://github.com/Pugmatt/BedrockConnect#readme" target="_blank" rel="noreferrer">BedrockConnect</a>: add the friend BCMain, join them, then connect to a server with the address and port shown above. On Xbox the Edge browser works too.</p>
+  </section>
+  </div>
+  <div>
+  <section class="code">
+    <h2>Access code</h2>
+    <p id="code">······</p>
+    <p class="small" id="code-help">Asked only once for each new device.</p>
+    <div class="row"><button data-action="code">New code</button><button data-action="forget" id="forget">Forget devices</button></div>
+  </section>
+  <section class="sound">
+    <h2>Sound in Minecraft Bedrock</h2>
+    <p>Each device downloads the sounds of your game once, when it first joins. Sound in a browser needs nothing.</p>
+    <label><input type="checkbox" id="music"> Include music and discs. The first download is several hundred megabytes.</label>
+  </section>
+  </div>
+  <details><summary>Technical log</summary><pre id="log"></pre></details>
+</main>
+<script src="pc.js"></script>
+</body></html>

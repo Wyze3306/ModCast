@@ -1,2 +1,2 @@
-rootProject.name = "passerelle"
-include("agent", "serveur")
+rootProject.name = "modcast"
+include("agent", "server")

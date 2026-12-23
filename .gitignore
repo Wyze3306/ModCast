@@ -1,9 +1,9 @@
 /.gradle/
 build/
-/outils/
+/tools/
 .idea/
 *.iml
 .vscode/
-acces.json
+access.json
 image.bin
 *.log
