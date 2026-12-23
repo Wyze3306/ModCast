@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passerelle</title><link rel="stylesheet" href="pc.css"></head>
+<body>
+<header><h1>Passerelle</h1><p id="etat" role="status">Démarrage…</p></header>
+<main>
+  <section id="lancer">
+    <h2>Ouvre ton Minecraft Java</h2>
+    <p>Lance-le comme d'habitude, avec CurseForge, Modrinth, Prism ou le lanceur officiel. Passerelle le trouve tout seul, avec tous tes mods.</p>
+  </section>
+  <section class="code">
+    <h2>Code d'accès</h2>
+    <p id="code">······</p>
+    <p class="petit" id="aide-code">Demandé une seule fois à chaque nouvel appareil.</p>
+    <div class="ligne"><button data-agir="code">Nouveau code</button><button data-agir="oublier" id="oublier">Oublier les appareils</button></div>
+  </section>
+  <section>
+    <h2>Dans Minecraft Bedrock</h2>
+    <p>PC, téléphone, tablette, Xbox : va dans Jouer, puis Serveurs, puis Ajouter un serveur.</p>
+    <dl><dt>Adresse</dt><dd id="adresse"></dd><dt>Port</dt><dd id="port"></dd></dl>
+  </section>
+  <section class="qr">
+    <div><h2>Dans un navigateur</h2>
+    <p>Vise ce carré avec l'appareil photo du téléphone, ou écris l'adresse. C'est le plus fluide, et il y a le son.</p>
+    <p id="lien"></p></div>
+    <canvas id="carre" width="10" height="10" role="img" aria-label="Code à scanner pour ouvrir Passerelle sur un téléphone"></canvas>
+  </section>
+  <section id="parefeu" class="alerte" hidden>
+    <h2>Autorise tes autres appareils</h2>
+    <p>Le pare-feu de Windows peut empêcher ton téléphone ou ta console d'entrer. Ce bouton autorise Passerelle, seulement pour les appareils de ton réseau. Windows te demandera ton accord.</p>
+    <button class="principal" data-agir="parefeu">Autoriser mes appareils</button>
+  </section>
+  <details><summary>Journal technique</summary><pre id="journal"></pre></details>
+</main>
+<script src="pc.js"></script>
+</body></html>
