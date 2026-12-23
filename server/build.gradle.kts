@@ -1,4 +1,5 @@
 plugins { application }
+version = "0.1.0"
 application { mainClass.set("modcast.Main"); applicationName = "modcast" }
 tasks.jar { archiveFileName.set("modcast.jar") }
 // The server looks for the agent next to its own jar
@@ -26,9 +27,17 @@ val windowsApp = tasks.register<Exec>("windowsApp") {
     val icon = layout.projectDirectory.file("icon.ico").asFile
     val home = javaToolchains.launcherFor(java.toolchain).get().metadata.installationPath
     inputs.dir(lib); inputs.file(icon); outputs.dir(out)
+    val texts = rootProject.layout.projectDirectory.dir("licenses").asFile
+    val licence = rootProject.layout.projectDirectory.file("LICENSE").asFile
+    inputs.dir(texts); inputs.file(licence)
     doFirst { out.deleteRecursively() }
+    doLast {
+        texts.copyRecursively(out.resolve("ModCast/licenses"))
+        licence.copyTo(out.resolve("ModCast/LICENSE.txt"))
+    }
     commandLine(home.file("bin/jpackage").asFile.path, "--type", "app-image", "--name", "ModCast", "--dest", out.path, "--input", lib.path,
         "--main-jar", "modcast.jar", "--main-class", "modcast.Main", "--icon", icon.path, "--java-options", "-Xmx768m",
+        "--app-version", version.toString(), "--vendor", "Wyze3306", "--copyright", "Copyright (c) 2026 Wyze3306",
         "--description", "Play your modded Minecraft Java from Bedrock or a browser",
         "--add-modules", "java.desktop,java.logging,java.management,java.naming,java.net.http,java.sql,jdk.attach,jdk.crypto.ec,jdk.unsupported,jdk.zipfs",
         "--jlink-options", "--strip-debug --no-header-files --no-man-pages --compress=zip-6")

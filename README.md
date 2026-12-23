@@ -21,16 +21,11 @@ The browser is the smoothest way. The PC and the device must be on the same netw
 
 ## Install
 
-You need Windows, a JDK 21 and your usual Minecraft Java.
+You need Windows and your usual Minecraft Java.
 
-```
-git clone https://github.com/Wyze3306/ModCast.git
-cd ModCast
-gradlew.bat :server:windowsApp
-server\build\app\ModCast\ModCast.exe
-```
+**[Download ModCast for Windows](https://github.com/Wyze3306/ModCast/releases/latest/download/ModCast-windows.zip)**, extract the whole zip, then open `ModCast.exe`. Java is already inside.
 
-The `ModCast` folder contains its own Java, so you can copy it to a PC that has no JDK.
+The app is not signed, so Windows may show "Windows protected your PC". If you trust the download, choose "More info", then "Run anyway". You can also [build it yourself](#build-it-yourself).
 
 1. ModCast opens a page on the PC with the address, a QR code and the access code.
 2. Start Minecraft Java as usual (CurseForge, Modrinth, Prism, official launcher). ModCast finds it by itself, and nothing has to be installed in the game.
@@ -88,6 +83,17 @@ Add them after `ModCast.exe`:
 - **`server/`** receives the picture and sound and shares them through a web page (WebSocket) and a Bedrock server.
 - **Sound in Bedrock:** OpenAL only sees raw samples, not names. ModCast compares their length and loudness with the sound files of your game to find the right one, then asks Bedrock to play it from the pack, at the same volume and from the same direction.
 
+## Build it yourself
+
+You need a JDK 21.
+
+```
+git clone https://github.com/Wyze3306/ModCast.git
+cd ModCast
+gradlew.bat :server:windowsApp
+server\build\app\ModCast\ModCast.exe
+```
+
 ## Security
 
 Whoever can use ModCast controls your Minecraft. Keep it on your local network and do not open its ports to the Internet. The code changes after 5 wrong tries, and the settings page can only be opened on the PC.
@@ -99,6 +105,6 @@ Whoever can use ModCast controls your Minecraft. Keep it on your local network a
 - Bytecode changes: [ASM](https://asm.ow2.io)
 - Reading Ogg Vorbis files: [JOrbis](http://www.jcraft.com/jorbis/), LGPL
 
-ModCast is released under the [MIT licence](LICENSE).
+ModCast is released under the [MIT licence](LICENSE). The libraries it uses are listed in [licenses](licenses/README.md).
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. You need to own Minecraft Java: the game is not included.
